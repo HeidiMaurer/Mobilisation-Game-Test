@@ -98,6 +98,8 @@ main.setup{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "board
 .tok{width:34px;height:30px;border-radius:5px;background:var(--choc);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
 .tok.used{background:transparent;border:2px dashed var(--line);box-shadow:none}
 .track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.band{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:6px}.band span{text-align:center;font-weight:700;font-size:14px;padding:6px 4px;border-radius:8px}
+@media(max-width:600px){.band{display:none}}
 .col{padding:10px 8px;min-height:250px;border-right:1px solid var(--line)}
 .col:last-child{border-right:0;background:var(--tealbg)}
 .col h3{font-size:16px}
@@ -123,7 +125,7 @@ main.setup{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "board
 </div>
 <div class="card" style="padding:10px" id="trackCard">
 <div class="lab" style="margin:0 4px 8px">Commitment track · score at the end: the points in each column; Petar counts double</div>
-<div class="track" id="track"></div>
+<div class="band" aria-hidden="true"><span style="grid-column:span 2;background:var(--coralbg);color:var(--coral)">← Resistance</span><span style="background:var(--line);color:var(--ink)">Compliance</span><span style="grid-column:span 2;background:var(--teal);color:#fff">Commitment →</span></div><div class="track" id="track"></div>
 </div>
 
 </section>
@@ -204,11 +206,11 @@ const ACTS={instruct:['Instruct','1 chocolate · one step up, never above Comply
 const STEPS=[['Start',['intro']],['Decision moment 1',['setup']],['Decision moment 2',['r1','r1e']],['Decision moment 3',['r2','r2e']],['Final event and score',['wait','final']]];
 const KEY='palp-pl4-board-v1';
 const LES={
- instruct:'Instruct: telling people what to do gets them to Complying at most. They follow, but they have not made the change their own (Tannenbaum and Schmidt: the “tell” end of the continuum).',
+ instruct:'Instruct: telling people what to do gets them to Complying at most. They follow, but they have not made the change their own.',
  instructTop:'Instruct on someone already at Complying or above: an order adds nothing to people who are already on board, and spends attention you could have used elsewhere.',
- talkNp:'One to one with someone who sees no point: listening and explaining the purpose works, because the problem was meaning, not influence (Tummers: policy alienation as meaninglessness; Andersen: shared values).',
- talkNa:'One to one with someone who was not asked: a good conversation is not participation. You now know what they need, a real say. The talk alone does not move them, but it prepares the ground: Involve now works fully on them (Tummers: powerlessness).',
- involveNa:'Involve someone who was not asked, after listening first: you knew what they needed, and a real say in something that is genuinely open turns resistance into ownership. It is the only route to Owning (Conway et al.: involvement builds commitment).',
+ talkNp:'One to one with someone who sees no point: listening and explaining the purpose works, because the problem was meaning, not influence.',
+ talkNa:'One to one with someone who was not asked: a good conversation is not participation. You now know what they need, a real say. The talk alone does not move them, but it prepares the ground: Involve now works fully on them.',
+ involveNa:'Involve someone who was not asked, after listening first: you knew what they needed, and a real say in something that is genuinely open turns resistance into ownership. It is the only route to Owning.',
  involveBlind:'Involve without listening first: you invited someone whose concern you did not know, so it moved them only one step. Diagnose first, then act: a one to one opens the card, and Involve then works fully on people who were not asked.',
  involveWrong:'Involve in the wrong element: a say in something that does not matter to the person moves them only one step. Open what matters to the people who carry the change; the one to one tells you what that is.',
  involveNp:'Involve someone who sees no point: a say helps a little, but it does not show them why the reform matters. Meaning has to come first.',
@@ -219,11 +221,11 @@ const NM=k=>PPL[k].n.replace(' ×2','');
 const PR=k=>['stefan','lea'].includes(k)?{he:'she',him:'her',He:'She'}:{he:'he',him:'him',He:'He'};
 const CE=k=>'“'+ELS[PPL[k].c]+'”';
 const LESN={
- instruct:k=>`You instructed ${NM(k)}. ${PR(k).He} will follow, but no further than Complying: an order secures compliance, not commitment (Tannenbaum and Schmidt: the “tell” end of the continuum).`,
+ instruct:k=>`You instructed ${NM(k)}. ${PR(k).He} will follow, but no further than Complying: an order secures compliance, not commitment.`,
  instructTop:k=>`You instructed ${NM(k)}, who already stood at Complying or above. The order added nothing, and it spent attention you could have used elsewhere.`,
- talkNp:k=>`You had a one to one with ${NM(k)}. ${PR(k).He} saw no point in the reform; you listened and explained its purpose, and that was enough. The problem was meaning, not influence (Tummers: meaninglessness; Andersen: shared values).`,
- talkNa:k=>`You had a one to one with ${NM(k)}. A good conversation is not participation: ${PR(k).he} was never asked and wants a real say. The talk did not move ${PR(k).him}, but now you know what ${PR(k).he} needs. Involve in ${CE(k)} will now work fully on ${PR(k).him} (Tummers: powerlessness).`,
- involveNa:k=>`You listened to ${NM(k)} first and then gave ${PR(k).him} a real say in ${CE(k)}, the element ${PR(k).he} cares about. That turns resistance into commitment, and it is the only route to Owning (Conway et al.: involvement builds commitment).`,
+ talkNp:k=>`You had a one to one with ${NM(k)}. ${PR(k).He} saw no point in the reform; you listened and explained its purpose, and that was enough. The problem was meaning, not influence.`,
+ talkNa:k=>`You had a one to one with ${NM(k)}. A good conversation is not participation: ${PR(k).he} was never asked and wants a real say. The talk did not move ${PR(k).him}, but now you know what ${PR(k).he} needs. Involve in ${CE(k)} will now work fully on ${PR(k).him}.`,
+ involveNa:k=>`You listened to ${NM(k)} first and then gave ${PR(k).him} a real say in ${CE(k)}, the element ${PR(k).he} cares about. That turns resistance into commitment, and it is the only route to Owning.`,
  involveBlind:k=>`You involved ${NM(k)} without listening first. You did not know what ${PR(k).he} cared about, so it moved ${PR(k).him} only one step. Now you know: ${PR(k).he} cares about ${CE(k)}. Diagnose first, then act.`,
  involveWrong:k=>`You involved ${NM(k)}, but not in what ${PR(k).he} cares about: that is ${CE(k)}. A say in something that does not matter to ${PR(k).him} moves ${PR(k).him} only one step.`,
  involveNp:k=>`You involved ${NM(k)}, who sees no point in the reform. A say helps a little, but it does not show ${PR(k).him} why the reform matters: meaning has to come first.`,
@@ -243,9 +245,9 @@ const SHORT={
  involveNo:k=>`You wanted to involve ${PR(k).him}, but your political backing was too low.`
 };
 const FORM='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=7jT00zxkn0CUqm2y8jVFzh1qXDjqO9pNi-81eoi2NJtUQVpaVlo2RVpTUUI2UzZDSzBSWVExWFJMQS4u';
-const FQ=['ree0c7be9d5cf4f998796b6b4a41ba859','r9d705a8f82404a5584daa801c819ce8f','rb95ba6a3776a4df990e303c272add8e9','r0054b99168574833aa1b623165916fed','r10b5c08acfc94c4d9ed8abb56d71ba62','r55a91cf8cd3f451e8c9e1d882e09ddf9','r80f2ef1a4ad54f5e82db849f18390cea'];
+const FQ=['ree0c7be9d5cf4f998796b6b4a41ba859','r9d705a8f82404a5584daa801c819ce8f','rb95ba6a3776a4df990e303c272add8e9','r0054b99168574833aa1b623165916fed','r10b5c08acfc94c4d9ed8abb56d71ba62','r55a91cf8cd3f451e8c9e1d882e09ddf9','r80f2ef1a4ad54f5e82db849f18390cea','rc6d638dda2c3488a99779289bc4b1dfc','r5f35b61db33545bdadc3474737eadd6c','r7a5bda4c0ef54009822de597c77c5991'];
 const actTxt=h=>ACTS[h.a][0]+(h.w?' · '+NM(h.w):'')+(h.el!==undefined&&h.el!==''?' · '+ELS[h.el]:'');
-const resultsURL=tot=>{const H=S.hist||[],cut=t=>String(t||'').trim().slice(0,800),rd=r=>H.filter(h=>h.r===r).map(actTxt).join('; ')||'none';const v=[String(tot),ELS.filter((e,i)=>S.els[i]==='staff').join('; ')||'none',cut(S.log.dm1),rd(1),cut(S.log.r1why),cut(S.sentence),rd(2)+' · '+(S.decision==='give'?'gave in':'held')+' towards Marta’s unit'];return FORM+v.map((x,i)=>'&'+FQ[i]+'='+encodeURIComponent(x)).join('')};
+const resultsURL=tot=>{const H=S.hist||[],cut=t=>String(t||'').trim().slice(0,800),rd=r=>H.filter(h=>h.r===r).map(actTxt).join('; ')||'none';const v=[String(tot),ELS.filter((e,i)=>S.els[i]==='staff').join('; ')||'none',cut(S.log.dm1),rd(1),cut(S.log.r1why),cut(S.sentence),rd(2)+' · '+(S.decision==='give'?'gave in':'held')+' towards Marta’s unit',cut(S.log.own),cut(S.log.noise),cut(S.log.cmt)];return FORM+v.map((x,i)=>'&'+FQ[i]+'='+encodeURIComponent(x)).join('')};
 const lessonsA=()=>S.lesW&&S.lesW.length?`<div class="learn">${S.lesW.map(([key,k])=>`<p>${LESN[key](k)}</p>`).join('')}</div>`:lessons(S.les||[],LES,'What your actions show');
 const EVLES={
  leak:'The leak: silence is not neutral. Where leaders do not talk first, rumours fill the gap, and the people you did not reach drift away.',
@@ -256,7 +258,7 @@ const EVLES={
  noise:'The pressure was noise. Because you had prepared (you said what was decided, and warned upward early), holding cost nothing, and your attention could go where it mattered: to the people who carry the change.',
  toldLate:'Honesty upward, but late: telling the cost when you are asked keeps you from being caught out, but only an early warning buys the credibility that wins you support.',
  nottold:'Not telling the cost upward: when the problem surfaces, your political principal is caught out, and you lose the cover you need.',
- token:'Token participation: promising to shape something with staff and then not involving anyone is worse than deciding it yourselves. Staff notice empty promises (Conway et al.).',
+ token:'Token participation: promising to shape something with staff and then not involving anyone is worse than deciding it yourselves. Staff notice empty promises.',
  final:'The final event: what rests only on instruction does not last once nobody checks. Commitment keeps going on its own; compliance fades.'
 };
 const fresh=()=>({table:'',phase:'intro',els:['gov','gov','gov',null,null,null,null],inv:[],sentence:'',tF:false,tO:false,pos:{stefan:0,marta:1,petar:1,lea:3},open:{stefan:false,marta:false,petar:false,lea:false},backing:3,told:false,queue:[],applied:false,res:[],ev:[],decision:null,log:{r1:'',r2:'',fin:''},pick:null,el:'',moved:[]});
@@ -369,13 +371,29 @@ function side(){
     const pen=invOk(S.sentence)?0:-2;tot+=pen;const bp=S.backing>=3?2:(S.backing<=1?-2:0);tot+=bp;
     const nm=dropped.map(NM),who=nm.length>1?nm.slice(0,-1).join(', ')+' and '+nm[nm.length-1]:nm[0];
     const lesson=dropped.length?`${who} only followed instructions. When nobody checked any more, ${dropped.length>1?'they':PR(dropped[0]).he} fell back to Sceptical.`:'Nobody in your team rested on instruction alone, so nobody fell back when attention moved elsewhere.';
+    const HS=S.hist||[],did=(a,r)=>HS.filter(x=>x.a===a&&(r===undefined||x.r===r)),uq=a=>[...new Set(a)],lst=ks=>{const n=ks.map(NM);return n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0]},them=ks=>ks.length>1?'them':PR(ks[0]).him;
+    const opened=ELS.map((e,i)=>i).filter(i=>S.els[i]==='staff'),needs={stefan:3,petar:5,lea:4},reach=Object.keys(needs).filter(k=>opened.includes(needs[k])),unused=opened.filter(i=>!(S.inv||[]).includes(i));
+    const talked=uq(did('talk',1).map(x=>x.w)),instructed=uq(did('instruct').map(x=>x.w)),invRight=uq(did('involve').filter(x=>x.el===PPL[x.w].c&&PPL[x.w].m==='na').map(x=>x.w));
+    const RM=id=>` <a href="#${id}" style="font-size:13px;color:var(--teal)">Read more \u2193</a>`;
+    const FB=[
+     `<b>What you opened.</b> You opened ${opened.length?opened.map(i=>'\u201c'+ELS[i]+'\u201d').join(', '):'nothing'} to staff.${reach.length?` That gave you room to involve ${lst(reach)} in what matters most to ${them(reach)}.`:' None of it was what your staff who were never asked cared about most.'}${unused.length?` But you never involved anyone in ${unused.map(i=>'\u201c'+ELS[i]+'\u201d').join(', ')}: staff saw an empty promise.`:''}`+RM('ref-co'),
+     `<b>Whom you listened to.</b> ${talked.length?`In decision moment 2 you listened first, to ${lst(talked)}.`:'In decision moment 2 you had no one to ones, so you acted without knowing what drove your staff.'}${invRight.length?` You then gave ${lst(invRight)} a real say in what mattered to ${them(invRight)}, and that won ${dropped.length===0&&invRight.length>1?'their':(invRight.length>1?'their':(PR(invRight[0]).him==='her'?'her':'his'))} commitment.`:''}`+RM('ref-tu'),
+     `<b>Whom you instructed.</b> ${instructed.length?`You instructed ${lst(instructed)}. That secures compliance at most.${dropped.length?` ${who} fell back when nobody checked any more.`:''}`:'You never relied on instruction alone.'}`+RM('ref-ts'),
+     `<b>Honesty upward.</b> ${S.toldEarly?'You warned the state secretary early, so she backed you when the pressure came.':(S.told?'You told the state secretary the cost only when she called. She was not caught out, but you gained no support.':'You never told the state secretary the cost, and she was caught out.')}`,
+     `<b>Holding the decision.</b> ${S.decision==='give'?'You gave in to Marta\u2019s unit, promising what was not yours to give, and everyone lost trust in what you said was decided.':'You held towards Marta\u2019s unit: the merger was not yours to give, and saying so clearly cost you nothing.'}`
+    ].map(x=>`<p>${x}</p>`).join('');
     h=`<div class="card"><h2 style="font-size:24px">Two months later</h2>
     <div class="event"><p><i>The minister\u2019s priorities have changed. Nobody checks any more whether the new workflow is used.</i></p></div>
     ${H(1,'Your result',1)}<div style="display:flex;align-items:baseline;gap:10px"><div class="big">${tot}</div><span class="lab">of 12 possible points</span></div>
     ${rows}<table class="score" style="margin-top:8px"><tr><td colspan="2">Political backing at the end: ${S.backing}</td><td>${bp}</td></tr><tr><td colspan="2">Invitation to the staff meeting${pen?': did not name both what was decided and what staff can shape':''}</td><td>${pen}</td></tr></table>
-    ${H(2,'The lesson')}<div class="learn"><p>${lesson}</p><p><b>What rests only on instruction does not last. Commitment keeps going when nobody checks.</b></p></div>
-    ${H(3,'Your takeaway')}${[['Decision moment 1',S.log.dm1],['Decision moment 2',S.log.r1why]].filter(x=>(x[1]||'').trim()).map(x=>`<p><b>${x[0]} \u00b7 why you chose as you did:</b> \u201c${esc(x[1])}\u201d</p>`).join('')}<p style="margin-top:12px"><b>Did you need owners, or was commitment enough?</b></p><p><b>Did you let the pressure distract you, or did you keep mobilising?</b></p></div>
-    <div class="card" style="background:var(--tealbg);border:2px solid var(--teal)"><h3 style="font-size:18px;color:var(--teal)">Send us your results</h3><p>Your score, decisions and answers are already filled in. Add your thoughts on owners and commitment, and any comment, then press Submit. The form is anonymous.</p><a class="primary" href="${resultsURL(tot)}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none">Open the results form</a></div>`;
+    ${H(2,'What you did, and what happened')}<div class="learn">${FB}<p style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b>What rests only on instruction does not last. Commitment keeps going when nobody checks.</b></p></div>
+    ${H(3,'Your takeaway')}${[['Decision moment 1',S.log.dm1],['Decision moment 2',S.log.r1why]].filter(x=>(x[1]||'').trim()).map(x=>`<p><b>${x[0]} \u00b7 why you chose as you did:</b> \u201c${esc(x[1])}\u201d</p>`).join('')}<p style="margin:14px 0 4px"><b>Did you need owners, or was commitment enough?</b></p><textarea data-log="own" aria-label="Did you need owners, or was commitment enough?">${esc(S.log.own||'')}</textarea><p style="margin:14px 0 4px"><b>Did you let the pressure distract you, or did you keep mobilising?</b></p><textarea data-log="noise" aria-label="Did you let the pressure distract you, or did you keep mobilising?">${esc(S.log.noise||'')}</textarea><p style="margin:14px 0 4px"><b>Any comment on the game?</b></p><textarea data-log="cmt" aria-label="Any comment on the game?">${esc(S.log.cmt||'')}</textarea>
+    ${H(4,'Want to know more?')}<p class="lab" style="margin:0 0 8px">The game draws on these studies:</p><ul class="rules" style="font-size:15px">
+    <li id="ref-ts"><b>Instruct or involve:</b> Tannenbaum, R. &amp; Schmidt, W. H. (1973). How to choose a leadership pattern. <i>Harvard Business Review</i> (first published 1958).</li>
+    <li id="ref-tu"><b>Never asked, or sees no point:</b> Tummers, L. (2012). Policy alienation of public professionals: The construct and its measurement. <i>Public Administration Review</i>, 72(4), 516\u2013525.</li>
+    <li id="ref-ja"><b>A vision works only with shared values:</b> Jensen, U. T., Andersen, L. B. &amp; Jacobsen, C. B. (2019). Only when we agree! How value congruence moderates the impact of goal-oriented leadership on public service motivation. <i>Public Administration Review</i>, 79(1), 12\u201324.</li>
+    <li id="ref-co"><b>Real involvement builds commitment:</b> Conway, E., Freeney, Y., Monks, K. &amp; McDowell, N. (2025). Understanding affective commitment to change in a civil service context. <i>Review of Public Personnel Administration</i>, 45(1).</li></ul></div>
+    <div class="card" style="background:var(--tealbg);border:2px solid var(--teal)"><h3 style="font-size:18px;color:var(--teal)">Send us your results</h3><p>Your score, your decisions and your answers above go into the form automatically. Just check them and press Submit. The form is anonymous.</p><button class="primary" id="sendRes">Open the results form</button></div>`;S.tot=tot;
   }
   $('side').innerHTML=h;
 }
@@ -450,6 +468,7 @@ document.addEventListener('click',e=>{
   if(b.id==='next'){if(S.phase==='r1e'){S.help=false;S.phase='r2';S.queue=[];S.applied=false;S.res=[];S.moved=[]}else{finalEv();S.phase='final'}window.scrollTo(0,0);return draw()}
   if(b.id==='final'){finalEv();S.phase='final';return draw()}
   if(b.id==='resetBtn'){$('resetYes').hidden=false;return}
+  if(b.id==='sendRes'){window.open(resultsURL(S.tot),'_blank','noopener');return}
   if(b.id==='resetTop'){$('resetTopYes').hidden=false;return}
   if(b.id==='resetTopYes'){S=fresh();$('resetTopYes').hidden=true;window.scrollTo(0,0);return draw()}
   if(b.id==='resetYes'){S=fresh();$('resetYes').hidden=true;return draw()}
