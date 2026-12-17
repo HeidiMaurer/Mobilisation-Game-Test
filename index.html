@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit for the Future: Leading with Courage and Openness</title>
+<meta name="claude:search" content="An interactive table board for a leadership simulation game played by teams on one laptop each. Teams sort reform elements into decided by the government, decided by us and shaped with staff, spend four attention tokens per round on four actions, and watch staff markers move along a commitment track from Opposed to Owning, with commitment as the goal. Sealed event effects appear only after the moves are applied, and the board keeps the score.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#08142c);--panel:light-dark(#fff,#0f2148);--ink:light-dark(#10223a,#eef2fa);--mute:light-dark(#5b6678,#a9b4c9);--line:light-dark(#d5dbe5,#26406f);--blue:#0b1f4b;--teal:light-dark(#1D9E75,#35c497);--tealbg:light-dark(#E1F5EE,#123c35);--coral:light-dark(#712B13,#ffb699);--coralbg:light-dark(#FAECE7,#3a1d14);--choc:#5a3320;--hl:#e0115f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:8px 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}
+.lab{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:18px 20px}
+header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(26px,4vw,40px)}
+header label{display:flex;gap:8px;align-items:center;font-size:15px}
+header input{width:72px;min-height:44px;border-radius:8px;border:0;padding:6px 10px;font-size:16px;color:#10223a}
+#steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#steps span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12)}
+#steps span.on{background:#fff;color:var(--blue);font-weight:600}
+</style>
+<header><div class="in">
+<div><h1>Fit for the Future: Leading with Courage and Openness</h1><div id="steps"></div></div>
+</div></header>
+
+<style>
+#intro{max-width:1240px;margin:auto;padding:20px 16px 32px}
+#intro .lead{font-size:clamp(19px,2.2vw,24px);line-height:1.4;max-width:62ch;margin:16px 0 18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px;align-items:start}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:900px){.g3,.g4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+#intro h2{font-size:22px;margin-bottom:8px}
+.goal{font-weight:700;font-size:19px;line-height:1.35;margin:4px 0 0!important}
+.score-note{font-size:15px;padding-left:18px;margin:4px 0 0}.score-note li{margin-bottom:6px}
+#intro .card p{margin:6px 0}
+.who{background:var(--coralbg);border-radius:12px;padding:10px;text-align:center}
+.who img{width:64px;height:64px;border-radius:50%;background:#fff}
+.who b{display:block;color:var(--coral)}
+.who q{display:block;font-style:italic;font-size:14px;margin-top:6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.flow span{background:var(--tealbg);border-radius:8px;padding:6px 10px;font-size:15px}
+.rules li{margin-bottom:6px}
+.cycle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cycle>div{background:var(--tealbg);border-radius:10px;padding:10px 12px;position:relative}
+.cycle>div:not(:last-child)::after{content:'→';position:absolute;right:-10px;top:12px;font-weight:700;color:var(--teal)}
+.cycle p{margin:4px 0 0!important;font-size:15px;line-height:1.4}
+.cycle .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:14px;margin-right:8px}
+@media(max-width:700px){.cycle{grid-template-columns:minmax(0,1fr)}.cycle>div::after{display:none}}
+@media(max-width:900px){.g3>.card[style*="span 2"]{grid-column:1/-1!important}}
+#begin{font-size:18px;padding:12px 28px;margin-top:8px}
+.g3.g2{grid-template-columns:minmax(0,1fr)}
+</style>
+<section id="intro" hidden>
+<p class="lab">Peer Lab 4 · Mobilisation game · 45 minutes</p>
+<h2 style="font-size:clamp(30px,4vw,46px);margin:0">Directorate board</h2>
+<p class="lead"><b>You are the leadership team of the Directorate for Permits and Inspections</b> in the Ministry of Public Services and Regional Cohesion. Your 120 staff in six units handle building permits, inspections and appeals for citizens and businesses. Last week the new government publicly announced its efficiency reform, “Fit for the Future”. For your directorate this means: six units merge into four; a new digital workflow with performance indicators replaces paper files; and everything must be in place by 30 June, or the EU funding is lost. The minister has already promised faster permits by the summer.</p>
+<div class="g3 g2">
+<div class="card"><h2>Who you are: the directorate leadership team</h2><p><b>Playing alone:</b> you are the whole leadership team and take every decision yourself.</p><p><b>Playing in a team</b> (on paper or together at one screen): each of you draws a role card: Director, Deputy Director, Head of Unit, HR Business Partner, Project Lead for the new workflow, Assistant to the Director. Each card has a task at the table and one <b>private concern</b>. Keep it to yourself and argue for it. You reveal it in the debrief.</p></div>
+<div class="card" style="background:var(--tealbg);border:2px solid var(--teal)"><h2 style="color:var(--teal)">Your goal</h2><p class="goal">Make sure the reform is implemented, and that it lasts. Instruction secures compliance, yet compliance fades once attention moves elsewhere, so lasting implementation needs commitment at least and ownership at best. Involving staff has limits, though, and as a leader you need to make the best strategic choices. Bring your four staff along, and keep the political backing you need.</p></div>
+</div>
+<div class="card" style="margin-bottom:14px"><h2>Your staff</h2>
+<p>Your staff have seen reforms come and go. Some will follow you, some will wait it out, some will resist. Each has a sealed motive. It is revealed only when, in one of the decision moments, you choose a “one to one” with them (1 chocolate) or “involve” them (2 chocolates).</p>
+<div class="g4" id="whoGrid"></div></div>
+<div class="g3 g2">
+<div class="card"><h2>How the game is played</h2><p>You lead through three decision moments. Each time, the situation is explained first. Then you are asked for your decisions: everything that waits for your input has a <span class="todo-key">yellow frame</span>. Afterwards, you see the effects of your choices. In decision moments 2 and 3 you spend your limited attention (4 chocolates) on four possible actions; they are explained when you need them. At the end, a final event shows what lasts, and your game is scored.</p></div>
+<div class="card"><h2>How your game will be judged</h2>
+<p style="margin:6px 0 4px">At the end, each staff member earns points for where they stand:</p>
+<ul class="rules score-note">
+<li><b>Committed</b> (Supporting or Owning): 2 points. Owning earns no more than Supporting: you do not need everyone to own the change.</li>
+<li><b>Complying:</b> 1 point.</li>
+<li><b>Sceptical or Opposed:</b> no points.</li>
+<li><b>Petar</b> is the staff representative: his points count double.</li></ul>
+<p style="margin:8px 0 4px">Two more things can add points or cost you points:</p>
+<ul class="rules score-note">
+<li><b>Political backing</b> (the state secretary’s support, starts at 3): if it is still at 3 or higher at the end, you gain 2 points. If it has fallen to 1 or 0, you lose 2 points.</li>
+<li><b>Your invitation to the staff meeting:</b> −2 if it does not name both something decided by the government and something shaped with staff.</li></ul>
+<p class="lab" style="margin-top:8px">Best possible score: 12 points.</p></div>
+</div>
+<button class="primary" id="begin">Begin: decision moment 1</button>
+</section>
+<style>
+[hidden]{display:none!important}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:"board side" "oh side";align-items:start;gap:16px}
+main>section[aria-label=Board]{grid-area:board}#side{grid-area:side;position:sticky;top:12px}#oh{grid-area:oh}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "board" "oh"}#side{position:static}}
+main.setup{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "board" "oh"}main.setup #side{position:static}main.setup .top{grid-template-columns:minmax(0,1fr)}main.setup .ohs{grid-template-columns:minmax(0,1fr)}main.setup>section[aria-label=Board]{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}main.setup #bgNote{border:0;padding:0;background:none;margin-bottom:14px!important}main.setup>section[aria-label=Board] .card{background:var(--bg)}main.setup>#oh{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}main.setup #decNote{border:0;padding:0;background:none}main.setup>#oh .card:not(#decNote){background:var(--bg)}#goCard{margin-top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.dot{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700}
+.dot.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tok{width:34px;height:30px;border-radius:5px;background:var(--choc);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.tok.used{background:transparent;border:2px dashed var(--line);box-shadow:none}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.col{padding:10px 8px;min-height:250px;border-right:1px solid var(--line)}
+.col:last-child{border-right:0;background:var(--tealbg)}
+.col h3{font-size:16px}
+.col .pts{font-size:13px;color:var(--mute);margin-bottom:8px}
+@media(max-width:600px){.track{grid-template-columns:minmax(0,1fr)}.col{min-height:0;border-right:0;border-bottom:1px solid var(--line)}}
+.chip{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 8px;align-items:center;width:100%;text-align:left;background:var(--coralbg);border:2px solid transparent;border-radius:12px;padding:8px;margin-bottom:8px;transition:transform .3s;line-height:1.3}
+.chip img{width:40px;height:40px;border-radius:50%;background:#fff;grid-row:span 2}
+.chip b{color:var(--coral)}
+.chip .role{font-size:13px;color:var(--mute);overflow-wrap:break-word;hyphens:auto}
+.chip small{grid-column:1/-1;font-size:13px;margin-top:4px;color:var(--mute)}
+.chip small.open{color:var(--teal);font-weight:600}
+.chip .cq{grid-column:1/-1;font-style:italic;font-size:13px;line-height:1.3;margin-top:4px;color:var(--ink)}
+.chip.pick{border-color:var(--hl)}
+.chip.moved{animation:pulse 1s 2}
+@keyframes pulse{50%{transform:scale(1.05)}}
+</style>
+<main>
+<section aria-label="Board">
+<div class="card" id="bgNote" style="margin-bottom:12px" hidden><h3 style="font-size:18px">What you know so far</h3><p class="lab" style="margin:4px 0 0">Where your staff stand, and how much backing you have from the state secretary. A staff member’s motive, and the element they care about, stay sealed until you have a one to one with them or involve them.</p></div>
+<div class="top">
+<div class="card" id="tokCard"><div class="lab">Attention in this decision moment: 4 chocolates</div><div class="dots" id="tokens"></div></div>
+<div class="card"><div class="lab">Political backing · support of the state secretary</div><div class="dots" id="backing"></div><div class="lab" style="margin-top:6px">Opening anything to staff needs cover from above: if backing falls to 1 or 0, you can no longer involve anyone. At the end, backing of 3 or more earns you 2 points; backing of 1 or 0 costs you 2 points.</div></div>
+</div>
+<div class="card" style="padding:10px" id="trackCard">
+<div class="lab" style="margin:0 4px 8px">Commitment track · score at the end: the points in each column; Petar counts double</div>
+<div class="track" id="track"></div>
+</div>
+
+</section>
+
+<style>
+aside .card{margin-bottom:12px}
+#side .ohs{grid-template-columns:minmax(0,1fr)}#side .ohs .card{margin-bottom:12px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.acts button{text-align:left;line-height:1.25}
+.acts button.on{border:2px solid var(--hl)}
+.acts small{display:block;color:var(--mute);font-size:13px}
+.q li{margin-bottom:4px}
+.who-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 6px;padding:4px}.who-pick button{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 8px;text-align:left}.who-pick img{width:36px;height:36px;border-radius:50%;flex:none}.who-pick span{display:flex;flex-direction:column;font-weight:600}.who-pick small{font-weight:400;color:var(--mute);font-size:12px}
+.msg{font-size:15px;padding:10px 12px;border-radius:10px;background:var(--tealbg);margin:8px 0}
+.msg.warn{background:var(--coralbg)}
+.event{border-left:5px solid var(--hl);padding:4px 0 4px 12px;margin:8px 0}
+.event p{margin:4px 0}
+.res li{margin-bottom:4px;font-size:15px}
+.score td:last-child{text-align:right;font-weight:600}
+.why{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:8px;border-radius:10px;margin:6px 0;background:var(--bg);font-size:15px;line-height:1.35}
+.why img{width:40px;height:40px;border-radius:50%;background:#fff}.why span{color:var(--mute)}
+.why.up{background:var(--tealbg)}.why.down{background:var(--coralbg)}
+.ghost{border:2px dashed var(--line);border-radius:12px;padding:8px;margin-bottom:8px;font-size:13px;color:var(--mute)}
+.chip .arrow{grid-column:1/-1;font-size:13px;font-weight:600}
+.learn{border:2px solid var(--teal);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px;line-height:1.4}.learn b{color:var(--teal)}.learn p{margin:6px 0}
+.big{font-size:44px;font-family:"Red Hat Display";font-weight:700;color:var(--teal)}
+</style>
+<aside id="side" aria-live="polite"></aside>
+<section id="oh" aria-label="Open and hold"><style>
+.ohs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:700px){.ohs{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.seg{display:flex;gap:4px}
+.seg button{min-height:36px;padding:4px 10px;font-size:14px}
+.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:16px}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px}
+.todo{outline:3px solid #E8B200;outline-offset:2px;background:light-dark(#FFF6D6,#3a3010)!important;border-radius:10px}
+.hyps{margin:8px 0 4px}.hyp{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;margin-bottom:8px}.hyp textarea{min-height:44px}.hyp select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.todo-key{display:inline-block;padding:2px 10px;border-radius:8px;outline:3px solid #E8B200;background:light-dark(#FFF6D6,#3a3010)}
+.gov{display:inline-block;font-size:14px;padding:6px 10px;border-radius:8px;background:var(--bg);color:var(--mute)}
+#elements .seg{flex-wrap:wrap}#elements .seg button{flex:1 1 140px;text-align:left}
+</style>
+<div class="card" id="decNote" style="margin-bottom:12px" hidden><h3 style="font-size:18px">Your decision</h3></div>
+<div class="ohs" id="ohInner">
+<div class="card"><h3 style="font-size:18px" id="elH">Who decides what</h3><p class="lab" id="elP">Three elements are decided by the government. For the other four, choose: do you decide them yourselves, or shape them with staff? You can only involve staff in an element shaped with staff.</p><table id="elements"></table></div>
+<div class="card" id="invCard"><h3 style="font-size:18px">Our invitation to the staff meeting</h3>
+<textarea id="sentence" aria-label="Our invitation to the staff meeting" placeholder="Dear colleagues, …" style="min-height:150px"></textarea>
+<p class="lab">It must name something decided by the government and something shaped with staff, or it costs 2 points. What you promise to shape with staff now, they will hold you to later.</p>
+<button id="checkS" type="button">Check our invitation</button><div id="sfb"></div></div>
+</div>
+</section>
+</main>
+
+<style>
+footer{max-width:1240px;margin:0 auto;padding:0 16px 32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+</style>
+<footer><span class="lab">Role cards stay on paper. The board keeps its state in this browser if the page is reloaded.</span>
+<span><button id="resetBtn">Start a new game</button> <button id="resetYes" hidden class="primary">Yes, clear this table</button></span></footer>
+
+<script>
+{
+const AV={"stefan": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgYXJpYS1sYWJlbD0iSWxsdXN0cmF0ZWQgcG9ydHJhaXQgb2YgU3RlZmFuIj4KPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNEOUU2RjIiLz4KPGNsaXBQYXRoIGlkPSJjc3RlZmFuIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI2MCIvPjwvY2xpcFBhdGg+CjxnIGNsaXAtcGF0aD0idXJsKCNjc3RlZmFuKSI+CjxwYXRoIGQ9Ik0xOCAxMjAgQzIwIDkyIDM4IDg0IDYwIDg0IEM4MiA4NCAxMDAgOTIgMTAyIDEyMCBaIiBmaWxsPSIjM0M0RjZCIi8+CjxyZWN0IHg9IjUyIiB5PSI3MCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE4IiByeD0iNiIgZmlsbD0iI0U4Qjk5NiIvPgoKPGVsbGlwc2UgY3g9IjYwIiBjeT0iNTQiIHJ4PSIyMSIgcnk9IjI0IiBmaWxsPSIjRThCOTk2Ii8+CjxwYXRoIGQ9Ik0zOSA1MCBDMzkgMzAgODEgMzAgODEgNTAgQzc4IDQwIDcwIDM2IDYwIDM2IEM1MCAzNiA0MiA0MCAzOSA1MCBaIiBmaWxsPSIjNUE0NjM2Ii8+CjxjaXJjbGUgY3g9IjUyIiBjeT0iNTUiIHI9IjIuMiIgZmlsbD0iIzJCMkIyQiIvPjxjaXJjbGUgY3g9IjY4IiBjeT0iNTUiIHI9IjIuMiIgZmlsbD0iIzJCMkIyQiIvPgo8cGF0aCBkPSJNNTMgNjYgUTYwIDYzIDY3IDY2IiBzdHJva2U9IiM3QTRBMkUiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik00NyA0OCBMNTYgNTAiIHN0cm9rZT0iIzVBNDYzNiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNNzMgNDggTDY0IDUwIiBzdHJva2U9IiM1QTQ2MzYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjwvZz48L3N2Zz4=", "marta": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgYXJpYS1sYWJlbD0iSWxsdXN0cmF0ZWQgcG9ydHJhaXQgb2YgTWFydGEiPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI2MCIgZmlsbD0iI0YyRTNEOSIvPgo8Y2xpcFBhdGggaWQ9ImNtYXJ0YSI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiLz48L2NsaXBQYXRoPgo8ZyBjbGlwLXBhdGg9InVybCgjY21hcnRhKSI+CjxwYXRoIGQ9Ik0xOCAxMjAgQzIwIDkyIDM4IDg0IDYwIDg0IEM4MiA4NCAxMDAgOTIgMTAyIDEyMCBaIiBmaWxsPSIjN0E1QzhFIi8+CjxyZWN0IHg9IjUyIiB5PSI3MCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE4IiByeD0iNiIgZmlsbD0iI0YwQzhBOCIvPgo8cGF0aCBkPSJNMzYgNTYgQzM0IDI2IDg2IDI2IDg0IDU2IEw4NiA4MCBMMzQgODAgWiIgZmlsbD0iI0I5QjRBRSIvPgo8ZWxsaXBzZSBjeD0iNjAiIGN5PSI1NCIgcng9IjIxIiByeT0iMjQiIGZpbGw9IiNGMEM4QTgiLz4KPHBhdGggZD0iTTM5IDUwIEM0MCAzMiA4MCAzMiA4MSA1MCBDNzQgNDAgNjIgMzggNTIgNDIgQzQ2IDQ0IDQyIDQ3IDM5IDUwIFoiIGZpbGw9IiNCOUI0QUUiLz4KPGNpcmNsZSBjeD0iNTIiIGN5PSI1NSIgcj0iMi4yIiBmaWxsPSIjMkIyQjJCIi8+PGNpcmNsZSBjeD0iNjgiIGN5PSI1NSIgcj0iMi4yIiBmaWxsPSIjMkIyQjJCIi8+CjxyZWN0IHg9IjQ1IiB5PSI1MSIgd2lkdGg9IjEzIiBoZWlnaHQ9IjkiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiM0QTRBNEEiIHN0cm9rZS13aWR0aD0iMS44Ii8+PHJlY3QgeD0iNjIiIHk9IjUxIiB3aWR0aD0iMTMiIGhlaWdodD0iOSIgcng9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRBNEE0QSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNNTggNTUgTDYyIDU1IiBzdHJva2U9IiM0QTRBNEEiIHN0cm9rZS13aWR0aD0iMS44Ii8+PHBhdGggZD0iTTU0IDY3IEw2NiA2NyIgc3Ryb2tlPSIjOUE1QTQyIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPjwvc3ZnPg==", "petar": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgYXJpYS1sYWJlbD0iSWxsdXN0cmF0ZWQgcG9ydHJhaXQgb2YgUGV0YXIiPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI2MCIgZmlsbD0iI0UyRUVFNiIvPgo8Y2xpcFBhdGggaWQ9ImNwZXRhciI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiLz48L2NsaXBQYXRoPgo8ZyBjbGlwLXBhdGg9InVybCgjY3BldGFyKSI+CjxwYXRoIGQ9Ik0xOCAxMjAgQzIwIDkyIDM4IDg0IDYwIDg0IEM4MiA4NCAxMDAgOTIgMTAyIDEyMCBaIiBmaWxsPSIjNUU2QjNBIi8+CjxyZWN0IHg9IjUyIiB5PSI3MCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE4IiByeD0iNiIgZmlsbD0iI0Q5QTU3RSIvPgoKPGVsbGlwc2UgY3g9IjYwIiBjeT0iNTQiIHJ4PSIyMSIgcnk9IjI0IiBmaWxsPSIjRDlBNTdFIi8+CjxwYXRoIGQ9Ik00MCA0OCBDNDEgMzMgNzkgMzMgODAgNDggQzc2IDQyIDY4IDQwIDYwIDQwIEM1MiA0MCA0NCA0MiA0MCA0OCBaIiBmaWxsPSIjMkYyQTI2Ii8+CjxjaXJjbGUgY3g9IjUyIiBjeT0iNTUiIHI9IjIuMiIgZmlsbD0iIzJCMkIyQiIvPjxjaXJjbGUgY3g9IjY4IiBjeT0iNTUiIHI9IjIuMiIgZmlsbD0iIzJCMkIyQiIvPgo8cGF0aCBkPSJNNDQgNjIgQzQ2IDc4IDc0IDc4IDc2IDYyIEM3MiA3MCA0OCA3MCA0NCA2MiBaIiBmaWxsPSIjMkYyQTI2Ii8+PHBhdGggZD0iTTU0IDY2IFE2MCA2OCA2NiA2NiIgc3Ryb2tlPSIjMkYyQTI2IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KPC9nPjwvc3ZnPg==", "lea": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgYXJpYS1sYWJlbD0iSWxsdXN0cmF0ZWQgcG9ydHJhaXQgb2YgTGVhIj4KPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNGQkVGRDYiLz4KPGNsaXBQYXRoIGlkPSJjbGVhIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI2MCIvPjwvY2xpcFBhdGg+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGVhKSI+CjxwYXRoIGQ9Ik0xOCAxMjAgQzIwIDkyIDM4IDg0IDYwIDg0IEM4MiA4NCAxMDAgOTIgMTAyIDEyMCBaIiBmaWxsPSIjMUQ5RTc1Ii8+CjxyZWN0IHg9IjUyIiB5PSI3MCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE4IiByeD0iNiIgZmlsbD0iI0YzQ0ZCMyIvPgo8cGF0aCBkPSJNMzggNTIgQzM2IDI4IDg0IDI4IDgyIDUyIEM4NiA2MiA4NCA3MiA3OCA3NiBMNDIgNzYgQzM2IDcyIDM0IDYyIDM4IDUyIFoiIGZpbGw9IiNBMzVBMkMiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjI2IiByPSI5IiBmaWxsPSIjQTM1QTJDIi8+CjxlbGxpcHNlIGN4PSI2MCIgY3k9IjU0IiByeD0iMjEiIHJ5PSIyNCIgZmlsbD0iI0YzQ0ZCMyIvPgo8cGF0aCBkPSJNMzkgNTAgQzQyIDM0IDc4IDM0IDgxIDUwIEM3MiA0MiA1NCA0MCAzOSA1MCBaIiBmaWxsPSIjQTM1QTJDIi8+CjxjaXJjbGUgY3g9IjUyIiBjeT0iNTUiIHI9IjIuMiIgZmlsbD0iIzJCMkIyQiIvPjxjaXJjbGUgY3g9IjY4IiBjeT0iNTUiIHI9IjIuMiIgZmlsbD0iIzJCMkIyQiIvPgo8cGF0aCBkPSJNNTMgNjUgUTYwIDcxIDY3IDY1IiBzdHJva2U9IiM5QTRGMzciIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgo8L2c+PC9zdmc+"};
+const COLS=[['Opposed','0 points'],['Sceptical','0 points'],['Complying','1 point · Instruct stops here'],['Supporting','2 points'],['Owning','2 points · also commitment, only through Involve']];
+const PPL={stefan:{n:'Stefan',r:'Head of a merged unit',m:'na',start:0,c:3},marta:{n:'Marta',r:'Senior inspector',m:'np',start:1,c:6},petar:{n:'Petar ×2',r:'Staff rep.',m:'na',start:1,c:5},lea:{n:'Lea',r:'Young inspector',m:'na',start:3,c:4}};
+const MOT={na:'Never asked, wants a real say.',np:'Sees no point in the reform.'};
+const QUO={stefan:'Nobody has told me what happens to my unit, or to me.',marta:'These indicators will make the careful ones look slow.',petar:'What else has not been said?',lea:'I would like to help, if anyone asks.'};
+const ELS=['Deadline 30 June','Six units merge into four','The IT system','Which units merge','Design of the workflow','Training plan','Design of one quality indicator'];
+const GOV=[0,1,2];
+const ACTS={instruct:['Instruct','1 chocolate · one step up, never above Complying',1],talk:['One to one','1 chocolate · opens their card',1],involve:['Involve','2 chocolates · works fully after listening first, in the element they care about',2],tell:['Tell the state secretary the cost','1 chocolate · warn her honestly about delays, resistance and workload. Political backing −1 now, but she is not caught out later',1]};
+const STEPS=[['Start',['intro']],['Decision moment 1',['setup']],['Decision moment 2',['r1','r1e']],['Decision moment 3',['r2','r2e']],['Final event and score',['wait','final']]];
+const KEY='palp-pl4-board-v1';
+const LES={
+ instruct:'Instruct: telling people what to do gets them to Complying at most. They follow, but they have not made the change their own (Tannenbaum and Schmidt: the “tell” end of the continuum).',
+ instructTop:'Instruct on someone already at Complying or above: an order adds nothing to people who are already on board, and spends attention you could have used elsewhere.',
+ talkNp:'One to one with someone who sees no point: listening and explaining the purpose works, because the problem was meaning, not influence (Tummers: policy alienation as meaninglessness; Andersen: shared values).',
+ talkNa:'One to one with someone who was not asked: a good conversation is not participation. You now know what they need, a real say. The talk alone does not move them, but it prepares the ground: Involve now works fully on them (Tummers: powerlessness).',
+ involveNa:'Involve someone who was not asked, after listening first: you knew what they needed, and a real say in something that is genuinely open turns resistance into ownership. It is the only route to Owning (Conway et al.: involvement builds commitment).',
+ involveBlind:'Involve without listening first: you invited someone whose concern you did not know, so it moved them only one step. Diagnose first, then act: a one to one opens the card, and Involve then works fully on people who were not asked.',
+ involveWrong:'Involve in the wrong element: a say in something that does not matter to the person moves them only one step. Open what matters to the people who carry the change; the one to one tells you what that is.',
+ involveNp:'Involve someone who sees no point: a say helps a little, but it does not show them why the reform matters. Meaning has to come first.',
+ involveNo:'Involve without political backing: you cannot open anything to staff without cover from above. Upward support is a precondition for participation downward.',
+ tell:'Tell the state secretary the cost: honesty upward costs you support now, but it buys credibility for the moment things get difficult.'
+};
+const NM=k=>PPL[k].n.replace(' ×2','');
+const PR=k=>['marta','lea'].includes(k)?{he:'she',him:'her',He:'She'}:{he:'he',him:'him',He:'He'};
+const CE=k=>'“'+ELS[PPL[k].c]+'”';
+const LESN={
+ instruct:k=>`You instructed ${NM(k)}. ${PR(k).He} will follow, but no further than Complying: an order secures compliance, not commitment (Tannenbaum and Schmidt: the “tell” end of the continuum).`,
+ instructTop:k=>`You instructed ${NM(k)}, who already stood at Complying or above. The order added nothing, and it spent attention you could have used elsewhere.`,
+ talkNp:k=>`You had a one to one with ${NM(k)}. ${PR(k).He} saw no point in the reform; you listened and explained its purpose, and that was enough. The problem was meaning, not influence (Tummers: meaninglessness; Andersen: shared values).`,
+ talkNa:k=>`You had a one to one with ${NM(k)}. A good conversation is not participation: ${PR(k).he} was never asked and wants a real say. The talk did not move ${PR(k).him}, but now you know what ${PR(k).he} needs. Involve in ${CE(k)} will now work fully on ${PR(k).him} (Tummers: powerlessness).`,
+ involveNa:k=>`You listened to ${NM(k)} first and then gave ${PR(k).him} a real say in ${CE(k)}, the element ${PR(k).he} cares about. That turns resistance into commitment, and it is the only route to Owning (Conway et al.: involvement builds commitment).`,
+ involveBlind:k=>`You involved ${NM(k)} without listening first. You did not know what ${PR(k).he} cared about, so it moved ${PR(k).him} only one step. Now you know: ${PR(k).he} cares about ${CE(k)}. Diagnose first, then act.`,
+ involveWrong:k=>`You involved ${NM(k)}, but not in what ${PR(k).he} cares about: that is ${CE(k)}. A say in something that does not matter to ${PR(k).him} moves ${PR(k).him} only one step.`,
+ involveNp:k=>`You involved ${NM(k)}, who sees no point in the reform. A say helps a little, but it does not show ${PR(k).him} why the reform matters: meaning has to come first.`,
+ involveNo:k=>`You tried to involve ${NM(k)}, but your political backing was too low. Without cover from above, you cannot open anything to staff.`,
+ tell:()=>'You told the state secretary the cost. Honesty upward cost you support today. Whether it buys you credibility when things get difficult, you will see.'
+};
+const IEL=k=>{const q=(S.queue||[]).find(q=>q.a==='involve'&&q.w===k);return q&&q.el!==undefined&&q.el!==''?'“'+ELS[q.el]+'”':'an element shaped with staff'};
+const SHORT={
+ instruct:k=>`You instructed ${PR(k).him}. ${PR(k).He} follows, but only as far as Complying.`,
+ instructTop:k=>`You instructed ${PR(k).him}, but ${PR(k).he} was already at Complying or above, so it changed nothing.`,
+ talkNp:k=>`You had a one to one with ${PR(k).him} and explained the purpose of the reform. That was what ${PR(k).he} needed.`,
+ talkNa:k=>`You had a one to one with ${PR(k).him}. ${PR(k).He} was never asked about the reform and wants a real say, so talking alone does not move ${PR(k).him}.`,
+ involveNa:k=>`You listened first and then gave ${PR(k).him} a real say in ${IEL(k)}, the element that matters most to ${PR(k).him}.`,
+ involveBlind:k=>`You involved ${PR(k).him} in ${IEL(k)} without listening first, so it moved ${PR(k).him} only one step.`,
+ involveWrong:k=>`You involved ${PR(k).him} in ${IEL(k)}, but that is not what matters most to ${PR(k).him}, so it moved ${PR(k).him} only one step.`,
+ involveNp:k=>`You involved ${PR(k).him} in ${IEL(k)}. A say helps a little, but it does not show ${PR(k).him} why the reform matters.`,
+ involveNo:k=>`You wanted to involve ${PR(k).him}, but your political backing was too low.`
+};
+const FORM='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=7jT00zxkn0CUqm2y8jVFzh1qXDjqO9pNi-81eoi2NJtUQVpaVlo2RVpTUUI2UzZDSzBSWVExWFJMQS4u';
+const FQ=['ree0c7be9d5cf4f998796b6b4a41ba859','r9d705a8f82404a5584daa801c819ce8f','rb95ba6a3776a4df990e303c272add8e9','r0054b99168574833aa1b623165916fed','r10b5c08acfc94c4d9ed8abb56d71ba62','r55a91cf8cd3f451e8c9e1d882e09ddf9','r80f2ef1a4ad54f5e82db849f18390cea'];
+const actTxt=h=>ACTS[h.a][0]+(h.w?' · '+NM(h.w):'')+(h.el!==undefined&&h.el!==''?' · '+ELS[h.el]:'');
+const resultsURL=tot=>{const H=S.hist||[],cut=t=>String(t||'').trim().slice(0,800),rd=r=>H.filter(h=>h.r===r).map(actTxt).join('; ')||'none';const v=[String(tot),ELS.filter((e,i)=>S.els[i]==='staff').join('; ')||'none',cut(S.log.dm1),rd(1),cut(S.log.r1why),cut(S.sentence),rd(2)+' · '+(S.decision==='give'?'gave in':'held')+' towards Stefan’s unit'];return FORM+v.map((x,i)=>'&'+FQ[i]+'='+encodeURIComponent(x)).join('')};
+const lessonsA=()=>S.lesW&&S.lesW.length?`<div class="learn">${S.lesW.map(([key,k])=>`<p>${LESN[key](k)}</p>`).join('')}</div>`:lessons(S.les||[],LES,'What your actions show');
+const EVLES={
+ leak:'The leak: silence is not neutral. Where leaders do not talk first, rumours fill the gap, and the people you did not reach drift away.',
+ stefan:'Stefan: an angry person first needs to be heard. Instructions or invitations to take part land badly until someone has listened.',
+ hold:'Holding: saying clearly what is decided by the government protects your credibility. Holding is legitimate, as long as it is said openly.',
+ give:'Giving in: promising what is not yours to give damages trust in everything you say is decided, and costs you support above.',
+ told:'Honesty upward pays off: because you warned her early, the state secretary backs you when the pressure comes.',
+ toldLate:'Honesty upward, but late: telling the cost when you are asked keeps you from being caught out, but only an early warning buys the credibility that wins you support.',
+ nottold:'Not telling the cost upward: when the problem surfaces, your political principal is caught out, and you lose the cover you need.',
+ token:'Token participation: promising to shape something with staff and then not involving anyone is worse than deciding it yourselves. Staff notice empty promises (Conway et al.).',
+ final:'The final event: what rests only on instruction does not last once nobody checks. Commitment keeps going on its own; compliance fades.'
+};
+const fresh=()=>({table:'',phase:'intro',els:['gov','gov','gov',null,null,null,null],inv:[],sentence:'',tF:false,tO:false,pos:{stefan:0,marta:1,petar:1,lea:3},open:{stefan:false,marta:false,petar:false,lea:false},backing:3,told:false,queue:[],applied:false,res:[],ev:[],decision:null,log:{r1:'',r2:'',fin:''},pick:null,el:'',moved:[]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+if(!S.els||S.els.some(v=>v==='fixed'||v==='open'))S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const spent=()=>S.queue.reduce((a,q)=>a+ACTS[q.a][2],0);
+const round=()=>S.phase.startsWith('r2')?2:1;
+
+function drawBoard(){
+  $('tokCard').hidden=['setup','r1','r2'].includes(S.phase);
+  $('steps').innerHTML=STEPS.map((p,i)=>`<span class="${p[1].includes(S.phase)?'on':''}" ${p[1].includes(S.phase)?'aria-current="step"':''}>${i+1} · ${p[0]}</span>`).join('');
+  const used=S.phase==='r1'||S.phase==='r2'?spent():(S.phase==='setup'?0:4);
+  $('tokens').innerHTML=[0,1,2,3].map(i=>`<div class="tok ${i<used?'used':''}" title="${i<used?'spent':'available'}"></div>`).join('');
+  $('backing').innerHTML=[0,1,2,3,4,5].map(i=>`<div class="dot ${i===S.backing?'on':''}">${i}</div>`).join('');
+  $('track').innerHTML=COLS.map((c,ci)=>`<div class="col"><h3>${c[0]}</h3><div class="pts">${c[1]}</div>${Object.keys(PPL).filter(k=>S.pos[k]===ci).map(k=>chip(k)).join('')}${showMoves()?Object.keys(PPL).filter(k=>S.from&&S.from[k]===ci&&S.pos[k]!==ci).map(k=>`<div class="ghost">${PPL[k].n} was here ${S.pos[k]>ci?'→':'←'}</div>`).join(''):''}</div>`).join('');
+  $('elements').innerHTML=ELS.map((e,i)=>S.phase==='setup'&&GOV.includes(i)?'':`<tr class="${S.phase==='setup'&&!S.els[i]?'todo':''}"><td>${e}</td><td>${GOV.includes(i)?'<span class="gov">Decided by the government</span>':`<div class="seg"><button data-el="${i}" data-v="us" class="${S.els[i]==='us'?'on':''}" ${S.phase!=='setup'?'disabled':''}>Decided by us: we instruct</button><button data-el="${i}" data-v="staff" class="${S.els[i]==='staff'?'on':''}" ${S.phase!=='setup'?'disabled':''}>Shaped with staff: we involve</button></div>`}</td></tr>`).join('');
+  const iv=S.phase==='r1'&&!S.applied;$('sentence').value=S.sentence;$('sentence').disabled=!iv;const su=iv;$('sentence').classList.toggle('todo',su&&!S.sentence.trim());$('checkS').hidden=!iv;const cl=2-(S.checks||0);$('checkS').disabled=cl<=0;$('checkS').textContent=cl>0?`Check our invitation (${cl} ${cl===1?'check':'checks'} left)`:'No checks left';$('sfb').innerHTML=S.fb&&iv?fbShort(S.fb):'';
+}
+const lessons=(keys,D,title)=>keys.length?`<div class="learn"><b>${title}</b>${keys.map(k=>`<p>${D[k]}</p>`).join('')}</div>`:'';
+
+const KW=[['deadline','june'],['merg','four units','six units','merger'],['it system','it-system','software','the system'],['which units','units merge','new units'],['workflow'],['training'],['indicator','quality']];
+function invOk(t){const x=' '+String(t||'').toLowerCase()+' ',has=a=>a.some(w=>x.includes(w));return [0,1,2].some(i=>has(KW[i]))&&[3,4,5,6].some(i=>S.els[i]==='staff'&&has(KW[i]))}
+function checkSentence(t){
+  const x=' '+t.toLowerCase()+' ',has=a=>a.some(w=>x.includes(w)),F=[];
+  if(!t.trim())return [];
+  const words=t.trim().split(/\s+/).length;
+  const shapeW=['with you','together','shape','design','co-','involve','your ideas','your input','your experience','jointly','you will help','we will work out'];
+  const gov=[0,1,2].filter(i=>has(KW[i]));
+  F.push(gov.length?[1,`You name what is decided by the government (${gov.map(i=>ELS[i]).join(', ')}). Staff know where the boundaries are.`]:[0,'Say clearly what is decided by the government, for example the merger or the deadline. Otherwise staff do not know where the boundaries are.']);
+  const st=[3,4,5,6].filter(i=>S.els[i]==='staff'&&has(KW[i]));
+  if(st.length&&has(shapeW))F.push([1,`You name concretely what staff can shape (${st.map(i=>ELS[i]).join(', ')}). A concrete promise can be kept, and checked.`]);
+  else if(has(shapeW))F.push([0,'You invite staff to take part, but not in anything concrete. Name the element they can shape, for example the workflow or the training plan.']);
+  else F.push([0,'Your invitation does not say what staff can shape. Name at least one element you will shape with them.']);
+  const us=[3,4,5,6].filter(i=>S.els[i]==='us'&&has(KW[i]));
+  if(us.length&&has(shapeW)&&!st.length)F.push([0,`Careful: you mention ${us.map(i=>ELS[i]).join(', ')}, which you marked as decided by us. If the invitation promises a say in it, it is a promise you have not planned to keep.`]);
+  if(has(['because','so that','in order','to protect','to keep','purpose','why','citizens','clients','people we serve','better']))F.push([1,'You give a reason. Staff who see why are more likely to commit.']);
+  else F.push([0,'Add why, in one clause: what the reform means for the people you serve, or for staff themselves.']);
+  if(has(['has been decided','was decided','it is decided','will be implemented','is to be']))F.push([0,'Passive voice (“it has been decided”) hides who decides. Say who: the government, or we, the leadership.']);
+  if(has(['efficien','synerg','optimi','streamlin','leverag','stakeholder','kpi','deliverable']))F.push([0,'Jargon such as “efficiency” or “synergies” sounds like the press release, not like you. Use the words you would use in the corridor.']);
+  if(words>130)F.push([0,`${words} words: staff read the first lines. Keep it to a short paragraph.`]);
+  else if(words<20)F.push([0,'Very short: does it say enough about what is decided and what staff can shape, and invite them to the meeting?']);
+  F.push(has(['understand','difficult','upsetting','worr','concern','stress','uncertain','unsettl','feel'])?[1,'You acknowledge how staff feel. That makes it easier for them to listen to the rest.']:[0,'Acknowledge how this feels for staff, in one clause, before you explain what is decided.']);
+  F.push(has(['meeting','invite','join','come','thursday','discuss'])?[1,'You invite staff to take part in a concrete next step.']:[0,'End with a concrete invitation: when and where staff can have their say.']);
+  return F;
+}
+const fbHtml=F=>F.length?`<div class="learn"><b>Feedback on your invitation</b>${F.map(f=>`<p>${f[0]?'✓':'!'} ${esc(f[1])}</p>`).join('')}<p class="lab">An automatic check against what experienced communicators look for.</p></div>`:'';
+const fbShort=F=>{const ok=F.filter(f=>f[0]).length,todo=F.filter(f=>!f[0]).slice(0,3);return `<div class="learn"><b>${todo.length?'Improve before you send':'Ready to send'}</b>${todo.map(f=>`<p>! ${esc(f[1])}</p>`).join('')}<p class="lab">${ok} of ${F.length} points already covered. Full feedback comes with your score.</p></div>`};
+const showMoves=()=>['r1e','r2e','final'].includes(S.phase);
+function chip(k){
+  const p=PPL[k],pick=S.pick&&S.pick!=='tell'&&(S.phase==='r1'||S.phase==='r2');
+  return `<button class="chip ${pick?'pick todo':''} ${S.moved.includes(k)?'moved':''}" data-who="${k}" ${pick?'':'tabindex="-1"'} aria-label="${p.n}"><img src="${AV[k]}" alt=""><b>${p.n}</b><span class="role">${p.r}</span>${showMoves()&&S.from&&S.from[k]!==S.pos[k]?`<span class="arrow" style="color:${S.pos[k]>S.from[k]?'var(--teal)':'var(--coral)'}">${S.pos[k]>S.from[k]?'↑ moved up':'↓ dropped'} from ${COLS[S.from[k]][0]}</span>`:''}${S.open[k]?'':`<q class="cq">${QUO[k]}</q>`}<small class="${S.open[k]?'open':''}">${S.open[k]?MOT[p.m]+' Matters most: '+ELS[p.c]+'.':'Sealed: opens after a one to one or Involve'}</small></button>`;
+}
+
+function side(){
+  const ph=S.phase;let h='';
+  if(ph==='setup'){
+    const done=S.els.every(Boolean);
+    h=`<div class="card"><h2 style="font-size:24px">Decision moment 1 · Who decides what</h2>
+    <div class="event"><p><i>It is Friday afternoon. Since the general announcement of the “Fit for the Future” reform two days ago by the Ministerial Council, staff are waiting to hear from you. Before you speak to anyone, you meet as a leadership team: which parts of the reform will you decide yourselves, and which will you shape with your staff?</i></p></div>
+    <p><b>Your task:</b> choose for each of the four open elements whether you decide it yourselves or shape it with staff.</p></div>
+    <div class="card"><h3 style="font-size:18px">What is already decided</h3><p class="lab">Decided by the government, and not up for debate:</p><ul class="rules" style="margin:6px 0 0">${GOV.map(i=>`<li>${ELS[i]}</li>`).join('')}</ul></div>
+    <div class="card" id="goCard"><p style="margin:0 0 4px"><b>Why did you make this choice?</b></p><textarea class="${(S.log.dm1||'').trim()?'':'todo'}" data-log="dm1" aria-label="Why did you make this choice?">${esc(S.log.dm1||'')}</textarea>
+    <button class="primary" id="go" ${done?'':'disabled'} style="margin-top:10px;width:100%">Start decision moment 2</button>
+    ${done?'':'<p class="lab">Choose for all four open elements first.</p>'}</div>`;
+  }
+  if(ph==='r1'||ph==='r2'){
+    const r=round();
+    h=`<div class="card"><h2 style="font-size:24px">${r===1?'Decision moment 2 · The leak':'Decision moment 3 · Pressure from both sides'}</h2>
+    <div class="event"><p><i>${r===1?'It is Monday morning. The merger plan has leaked to staff before you could tell them. Rumours run through the corridors. In the afternoon, Stefan walks into your leadership meeting: “Nobody has told me what happens to my unit, or to me.”':'Three weeks later. Work has started, and so has the pushback. Stefan’s unit sends you a letter: they want to keep their unit as it is. The same afternoon, the state secretary calls to ask how it is going, and whether you can go faster.'}</i></p></div>
+    <p><b>Your task:</b> ${r===1?'lead your directorate through the leak. Whom do you turn to first, and how? Your attention is limited (you have only 4 chocolates to spend). And you need to write your invitation to Thursday’s staff meeting.':'answer both sides.'+(Object.values(S.open).some(Boolean)?' You now know what some of your staff need: act on it.':'')+' Whom do you turn to now, and how? Your attention is limited (you have only 4 chocolates to spend). And you need to decide whether you hold or give in towards Stefan’s unit.'}</p></div><div class="card" id="decCard"><h3 style="font-size:20px;margin:0 0 6px">Your decision</h3>
+    ${S.applied?'':`<h3 style="font-size:17px;margin-top:8px">Your four available actions</h3><details id="actHelp" ${(S.help===undefined?r===1:S.help)?'open':''} style="margin:4px 0 8px"><summary style="cursor:pointer;font-weight:600">How the actions work</summary><p style="margin:6px 0">You have <b>4 chocolates</b> to spend. Each action costs 1 or 2 chocolates; unspent chocolates are lost.</p><ul class="rules"><li><b>Instruct</b> (1 chocolate): one step up, never above Complying.</li><li><b>One to one</b> (1 chocolate): opens their card: why they resist, and which element they care about.</li><li><b>Involve</b> (2 chocolates): in an element shaped with staff. Works fully only if you have listened to the person first and the element is the one they care about; otherwise one step. The only way to Owning. Not possible if political backing is at 1 or 0.</li><li><b>Tell the state secretary the cost</b> (1 chocolate): warn her honestly what the reform will cost in your directorate (delays, resistance, workload). Political backing −1 now: nobody likes bad news. But a state secretary who is warned early is not caught out later, and her support may matter when pressure comes.</li></ul></details><div style="margin:4px 0 8px"><div class="lab">Attention left: ${4-spent()} of 4 chocolates</div><div class="dots">${[0,1,2,3].map(i=>`<div class="tok ${i<spent()?'used':''}"></div>`).join('')}</div></div><div class="acts ${spent()<4?'todo':''}" style="padding:4px">${Object.keys(ACTS).map(a=>`<button data-act="${a}" class="${S.pick===a?'on':''}" ${spent()+ACTS[a][2]>4?'disabled':''}><b>${ACTS[a][0]}</b><small>${ACTS[a][1]}</small></button>`).join('')}</div>
+    ${S.pick==='involve'?`<label class="lab" for="elSel">In which element shaped with staff?</label><select id="elSel" class="${S.el===''||S.el===undefined?'todo':''}" style="width:100%;min-height:44px;margin-bottom:8px"><option value="">Choose an element shaped with staff</option>${ELS.map((e,i)=>S.els[i]==='staff'?`<option value="${i}" ${String(S.el)===String(i)?'selected':''}>${e}</option>`:'').join('')}</select>`:''}
+    ${S.pick&&S.pick!=='tell'?`<div class="msg"><b>${ACTS[S.pick][0]}: with whom?</b><div class="who-pick todo">${Object.keys(PPL).map(k=>`<button data-who="${k}"><img src="${AV[k]}" alt=""><span>${PPL[k].n}<small>${COLS[S.pos[k]][0]}</small></span></button>`).join('')}</div><span class="lab">Or click the person on the board.</span></div>`:''}
+    ${S.note?`<div class="msg warn">${esc(S.note)}</div>`:''}`}
+    <h3 style="font-size:17px;margin-top:8px">Our moves</h3>
+    ${S.queue.length?`<ul class="res">${S.queue.map((q,i)=>`<li>${ACTS[q.a][0]}${q.w?' · '+PPL[q.w].n:''}${q.el!==undefined&&q.el!==''?' · '+ELS[q.el]:''} ${S.applied?'':`<button data-rm="${i}" aria-label="Remove" style="min-height:32px;padding:2px 8px">×</button>`}</li>`).join('')}</ul>`:'<p class="lab">No chocolates placed yet.</p>'}
+    ${r===2&&!S.applied?`<p><b>Towards Stefan’s unit:</b></p><div class="seg ${S.decision?'':'todo'}" style="padding:4px"><button data-dec="hold" class="${S.decision==='hold'?'on':''}">Hold</button><button data-dec="give" class="${S.decision==='give'?'on':''}">Give in</button></div>`:''}
+    ${r===1&&!S.applied?`<p style="margin:12px 0 4px"><b>Why did you make this choice? Whom did you talk to first, and why?</b></p><textarea class="${(S.log.r1why||'').trim()?'':'todo'}" data-log="r1why" aria-label="Why did you make this choice?">${esc(S.log.r1why||'')}</textarea><div id="invSlot" style="margin-top:12px"></div>`:''}${S.applied?`<div class="msg"><b>Effects of your actions</b><ul class="res">${S.res.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${lessons(S.les||[],LES,'What your actions show')}
+      <button class="primary" id="reveal" style="width:100%">Show what happened</button>`
+    :`${r===1?`<p class="lab" id="invNote" ${S.sentence.trim()?'hidden':''}>Write your invitation first.</p>`:''}<button class="primary" id="apply" style="width:100%;margin-top:12px" ${(r===2&&!S.decision)||(r===1&&!S.sentence.trim())?'disabled':''}>Apply our moves${spent()<4?` (${4-spent()} unspent will be lost)`:''}</button>`}
+    </div>`;
+  }
+  if(ph==='r1e'||ph==='r2e'){
+    const r=round();
+    const head=`<h2 style="font-size:24px">${r===1?'Decision moment 2':'Decision moment 3'} · This is where you stand</h2>`;
+    const BF=S.before||{pos:S.pos,open:S.open},BB=S.bBefore===undefined?S.backing:S.bBefore,SB=S.bMid===undefined?S.backing:S.bMid;
+    const actB=slot=>`<h3 style="font-size:19px;margin-top:10px">1 · Effects of your actions on your staff</h3>`+Object.keys(PPL).map(k=>{const f=BF.pos[k],t=(S.mid||S.pos)[k],ch=f!==t,nm=PPL[k].n,ls=(S.res||[]).filter(x=>x.startsWith(nm+':')||x.startsWith('Involve '+nm)).map(x=>x.startsWith(nm+':')?x.slice(nm.length+2):x),nw=S.open[k]&&!BF.open[k];return `<div class="why ${ch?(t>f?'up':'down'):''}"><img src="${AV[k]}" alt=""><div><b>${nm}</b> ${ch?`${COLS[f][0]} <span aria-hidden="true">${t>f?'↑':'↓'}</span> ${COLS[t][0]}`:`stays at ${COLS[t][0]}`}<br><span>${(()=>{const sl=(S.lesW||[]).filter(x=>x[1]===k);return sl.length?sl.map(x=>SHORT[x[0]](k)).join(' '):(ls.length?esc(ls.join(' ')):'You did not turn to '+PR(k).him+' this time.')})()}</span>${S.open[k]?`<br><span style="color:var(--teal)"><b>What you found out:</b> ${PPL[k].m==='na'?PR(k).He+' was never asked about the reform and wants a real say.':PR(k).He+' sees no point in the reform.'} What matters most to ${PR(k).him}: ${CE(k)}.${S.phase==='r1e'&&PPL[k].m==='na'&&S.pos[k]<4?(S.els[PPL[k].c]==='staff'?` You opened it to staff in decision moment 1, so you can involve ${PR(k).him} there next.`:` You decided it yourselves in decision moment 1, so you cannot involve ${PR(k).him} there.`):''}</span>`:''}</div></div>`}).join('')+(slot?'<div id="trackSlot" style="margin:12px 0"></div>':'')+`<h3 style="font-size:19px;margin-top:32px;padding-top:18px;border-top:1px solid var(--line)">2 · Effects of your actions on political backing</h3><div class="why ${SB<BB?'down':''}" style="grid-template-columns:minmax(0,1fr)"><div><b>Political backing</b> ${SB!==BB?`${BB} <span aria-hidden="true">↓</span> ${SB}: you told the state secretary the cost`:`stays at ${SB}`}<div class="dots">${[0,1,2,3,4,5].map(i=>`<div class="dot ${i===SB?'on':''}">${i}</div>`).join('')}</div></div></div>`+((S.les||[]).length?`<h3 style="font-size:19px;margin-top:32px;padding-top:18px;border-top:1px solid var(--line)">3 · What your actions show</h3>${lessonsA()}`:'');
+    const actBlock=actB(false);
+    if(S.stage==='actions'){$('side').innerHTML=`<div class="card">${head}${actB(true)}<button class="primary" id="reveal" style="width:100%;margin-top:14px">Show what happened next</button></div>`;return}
+    h=`<div class="card">${head}${actBlock}<h3 style="font-size:19px;margin-top:32px;padding-top:18px;border-top:1px solid var(--line)">4 · What happened next</h3>
+    <div class="event">${r===1?'<p><b>Rumours do damage where nobody talked.</b> Petar and Marta each drop one step, unless you had a one to one with them or involved them.</p><p>Stefan was too angry to listen to anything but a one to one: any other action on him has no effect.</p>':'<p><b>Stefan’s unit.</b> Hold: the merger is decided by the government, so holding costs nothing. Give in: you promise what is not yours to give. Everyone −1, backing −1.</p><p><b>The state secretary.</b> If you warned her in decision moment 2, she takes it seriously: backing +1. If you told her only now, backing stays where it is. If you never told her, she is caught out: backing −2.</p><p><b>Token participation.</b> For each element you shaped with staff but never involved anyone in, staff see an empty promise: Petar −1.</p>'}</div>
+    ${(()=>{const W=S.why||{};return `<h3 style="font-size:17px;margin-top:10px">Where everyone stands now, and why</h3>`+Object.keys(PPL).map(k=>{const f=(S.from||{})[k],t=S.pos[k],ch=f!==undefined&&f!==t;return `<div class="why ${ch?(t>f?'up':'down'):''}"><img src="${AV[k]}" alt=""><div><b>${PPL[k].n}</b> ${ch?`${COLS[f][0]} <span aria-hidden="true">${t>f?'↑':'↓'}</span> ${COLS[t][0]}`:`stays at ${COLS[t][0]}`}<br><span>${esc((W[k]||[]).join(' '))}</span></div></div>`}).join('')})()}<div id="trackSlot" style="margin:12px 0"></div>${S.ev.length?`<div class="msg"><ul class="res">${S.ev.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+    ${lessons(S.evl||[],EVLES,'What this shows')}
+    
+    
+    <button class="primary" id="next" style="width:100%;margin-top:10px">${r===1?'Start decision moment 3':'Move to the final event and score'}</button></div>`;
+  }
+  if(ph==='wait'){
+    h=`<div class="card"><h2 style="font-size:24px">Final event</h2><p>The final event is sealed. Open it only when the facilitator says so.</p><button class="primary" id="final" style="width:100%">Open the final event</button></div>`;
+  }
+  if(ph==='final'){
+    const pts=[0,0,1,2,2];let tot=0;
+    const rows=Object.keys(PPL).map(k=>{const p=pts[S.pos[k]]*(k==='petar'?2:1);tot+=p;return `<tr><td>${PPL[k].n}</td><td>${COLS[S.pos[k]][0]}</td><td>${p}</td></tr>`}).join('');
+    const pen=invOk(S.sentence)?0:-2;tot+=pen;const bp=S.backing>=3?2:(S.backing<=1?-2:0);tot+=bp;
+    h=`<div class="card"><h2 style="font-size:24px">Two months later</h2>
+    <div class="event"><p><i>The minister’s priorities have changed, and attention moves elsewhere. Nobody checks any more whether the new workflow is used.</i></p><p><b>Everyone at Complying drops to Sceptical.</b> What rested only on instruction does not last.</p></div>
+${(()=>{const W=S.why||{};return `<h3 style="font-size:17px;margin-top:10px">Where everyone stands now, and why</h3>`+Object.keys(PPL).map(k=>{const f=(S.from||{})[k],t=S.pos[k],ch=f!==undefined&&f!==t;return `<div class="why ${ch?(t>f?'up':'down'):''}"><img src="${AV[k]}" alt=""><div><b>${PPL[k].n}</b> ${ch?`${COLS[f][0]} <span aria-hidden="true">${t>f?'↑':'↓'}</span> ${COLS[t][0]}`:`stays at ${COLS[t][0]}`}<br><span>${esc((W[k]||[]).join(' '))}</span></div></div>`}).join('')})()}
+    <table class="score"><tr><th>Staff member</th><th>Final position</th><th>Points</th></tr>${rows}<tr><td colspan="2">Invitation names something decided by the government and something shaped with staff</td><td>${pen}</td></tr><tr><td colspan="2">Political backing at the end: ${S.backing} (3 or more: +2 · 2: 0 · 1 or 0: −2)</td><td>${bp}</td></tr></table>
+    <p style="margin:10px 0 0">Total</p><div class="big">${tot}</div>
+    <p class="lab">Your invitation to the staff meeting: “${esc(S.sentence)}”</p>${fbHtml(checkSentence(S.sentence))}
+    </div>
+    <div class="card">${(()=>{const H=S.hist||[],c=a=>H.filter(h=>h.a===a).length;const P=[];
+ if(c('instruct'))P.push(`You instructed ${c('instruct')} time${c('instruct')>1?'s':''}. Instruction gets compliance at most, and the final event showed that compliance does not last on its own.`);
+ const tn=H.filter(h=>h.a==='talk'&&h.m==='np').length,ta=H.filter(h=>h.a==='talk'&&h.m==='na').length;
+ if(tn)P.push('Your one to ones with someone who saw no point worked: explaining the purpose fixed a problem of meaning.');
+ if(ta)P.push(`You had ${ta} one to one${ta>1?'s':''} with someone who was not asked: the talk told you what they needed, a real say. Did you follow up with Involve?`);
+ if(c('involve'))P.push(`You involved staff ${c('involve')} time${c('involve')>1?'s':''}. Involvement in something genuinely open is the surest route to commitment, and the only route to ownership.`);
+ else P.push('You never involved anyone. Without a real say, nobody can reach Owning.');
+ P.push(S.toldEarly?'You told the state secretary the cost early, and her support held when it mattered.':(S.told?'You told the state secretary the cost only when she called. She was not caught out, but a late warning earns no extra support.':'You never told the state secretary the cost, so she was caught out and your cover from above shrank.'));
+ const shaped=ELS.filter((e,i)=>S.els[i]==='staff').length;P.push(`You promised to shape ${shaped} of 4 open elements with staff${shaped?`, and involved people in ${(S.inv||[]).length} of them`:''}. What you open must be real.`);
+ return `<div class="learn"><b>What your game shows</b>${P.map(x=>`<p>${x}</p>`).join('')}</div>`})()}${lessons(['final'],EVLES,'The key lesson')}</div>
+    <div class="card"><h3 style="font-size:18px">Looking back</h3>${[['Decision moment 1',S.log.dm1],['Decision moment 2',S.log.r1why]].filter(x=>(x[1]||'').trim()).map(x=>`<p><b>${x[0]} · why you chose as you did:</b> “${esc(x[1])}”</p>`).join('')}<p style="margin-top:12px"><b>Did you need owners, or was commitment enough?</b></p></div>
+    <div class="card" style="background:var(--tealbg);border:2px solid var(--teal)"><h3 style="font-size:18px;color:var(--teal)">Send us your results</h3><p>Help us improve the game: your score, decisions and answers are already filled in. Add your thoughts on owners and commitment, and any comment, then press Submit. The form is anonymous.</p><a class="primary" href="${resultsURL(tot)}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none">Open the results form</a></div>`;
+  }
+  $('side').innerHTML=h;
+}
+function draw(){document.querySelector('section[aria-label=Board]').appendChild($('trackCard'));$('ohInner').appendChild($('invCard'));$('oh').appendChild($('ohInner'));document.querySelectorAll('#oh #goCard,#oh #decCard').forEach(e=>e.remove());const intro=S.phase==='intro';$('intro').hidden=!intro;document.querySelector('main').hidden=intro;$('whoGrid').innerHTML=Object.keys(PPL).map(k=>`<div class="who"><img src="${AV[k]}" alt=""><b>${PPL[k].n}</b><span class="lab">${PPL[k].r} · starts at ${COLS[PPL[k].start][0]}</span><q>${QUO[k]}</q></div>`).join('');const oi=$('ohInner');$('oh').appendChild(oi);const ic=$('invCard');oi.appendChild(ic);drawBoard();side();const is=$('invSlot');if(is)is.appendChild(ic);ic.hidden=S.phase==='setup';const setup=S.phase==='setup',play=S.phase==='r1'||S.phase==='r2',res=S.phase==='r1e'||S.phase==='r2e';document.querySelector('main').classList.toggle('setup',setup||play||res);const ts=$('trackSlot');if(ts)ts.appendChild($('trackCard'));document.querySelector('section[aria-label=Board]').hidden=res;$('oh').hidden=res;$('bgNote').hidden=!(setup||play);$('decNote').hidden=!setup;const gc=$('goCard');if(gc)$('oh').appendChild(gc);const dc=$('decCard');if(dc){$('oh').appendChild(dc);$('side').appendChild(oi)}$('elH').textContent=play?'What is already decided':'Who decides what';$('elP').textContent=play?'By the government, and by you in decision moment 1. You can only involve staff in an element shaped with staff.':'For each of these four elements, choose: do you decide it yourselves, or shape it with staff? You can only involve staff in an element shaped with staff.';save()}
+
+function mv(k,d,lines,why){const o=S.pos[k];S.pos[k]=Math.max(0,Math.min(4,o+d));if(S.pos[k]!==o){lines.push(`${PPL[k].n}: ${COLS[o][0]} → ${COLS[S.pos[k]][0]}${why?' ('+why+')':''}`);S.moved.push(k)}else if(why)lines.push(`${PPL[k].n}: stays at ${COLS[o][0]} (${why})`)}
+function setTo(k,v,lines,why){const o=S.pos[k];if(v>o){S.pos[k]=v;lines.push(`${PPL[k].n}: ${COLS[o][0]} → ${COLS[v][0]}${why?' ('+why+')':''}`);S.moved.push(k)}else lines.push(`${PPL[k].n}: stays at ${COLS[o][0]}${why?' ('+why+')':''}`)}
+function apply(){
+  const L=[];S.moved=[];S.before={pos:{...S.pos},open:{...S.open}};S.round1talk={};let cur=null;const LW=[];const LS={add:key=>{if(!LW.some(x=>x[0]===key&&x[1]===cur))LW.push([key,cur])}};S.hist=S.hist||[];S.hist.push(...S.queue.map(q=>({...q,m:q.w?PPL[q.w].m:null,r:round()})));
+  for(const q of S.queue){
+    const k=q.w,p=k&&PPL[k];cur=k||null;
+    if(q.a==='tell'){LS.add('tell');S.backing=Math.max(0,S.backing-1);S.told=true;if(round()===1)S.toldEarly=true;L.push(`Political backing −1 (now ${S.backing})`);continue}
+    if(q.a==='instruct'){LS.add(S.pos[k]<2?'instruct':'instructTop');if(S.pos[k]<2)mv(k,1,L,'instructed');else L.push(`${p.n}: no effect, already at ${COLS[S.pos[k]][0]}`);continue}
+    if(q.a==='talk'){LS.add(p.m==='np'?'talkNp':'talkNa');S.open[k]=true;S.round1talk[k]=true;if(p.m==='np'){if(S.pos[k]<3)setTo(k,3,L,'sees no point: you listened and explained the purpose');else L.push(`${p.n}: card opens, already ${COLS[S.pos[k]][0]}`)}else L.push(`${p.n}: card opens. Not asked: stays where they are, they want a real say`);continue}
+    if(q.a==='involve'){
+      if(S.backing<2){LS.add('involveNo');L.push(`Involve ${p.n}: not possible, political backing below 2`);continue}
+      const wasOpen=S.open[k],right=q.el===p.c;LS.add(!wasOpen?'involveBlind':(!right?'involveWrong':(p.m==='na'?'involveNa':'involveNp')));
+      S.open[k]=true;S.round1talk[k]=true;S.inv=S.inv||[];if(!S.inv.includes(q.el))S.inv.push(q.el);
+      if(!wasOpen)mv(k,1,L,'involved without listening first: one step');
+      else if(!right)mv(k,1,L,`involved in “${ELS[q.el]}”, but ${k==='marta'||k==='lea'?'she':'he'} cares about “${ELS[p.c]}”: one step`);
+      else if(p.m==='na'){if(S.pos[k]>=3)setTo(k,4,L,'not asked, you listened first, then involved');else setTo(k,3,L,'not asked, you listened first, then involved')}
+      else mv(k,1,L,'sees no point, involved');
+    }
+  }
+  S.res=L;S.les=[...new Set(LW.map(x=>x[0]))];S.lesW=LW;S.applied=true;
+}
+function startEv(){S.moved=[];S.from={...S.pos};S.why={stefan:[],marta:[],petar:[],lea:[]};S.ev=[];S.evl=[]}
+function step(k,d,why){const o=S.pos[k];S.pos[k]=Math.max(0,Math.min(4,o+d));if(S.pos[k]!==o&&!S.moved.includes(k))S.moved.push(k);S.why[k].push(why)}
+function event1(){
+  startEv();
+  const st=S.queue.filter(q=>q.w==='stefan');
+  if(st.some(q=>q.a!=='talk')){S.pos.stefan=S.before.pos.stefan;S.open.stefan=st.some(q=>q.a==='talk')||S.before.open.stefan;S.from.stefan=S.pos.stefan;S.why.stefan.push('He was too angry to listen: at this moment only a one to one works on him, so your other actions on him had no effect.')}
+  else if(st.length)S.why.stefan.push('You had a one to one with him. He is not asked: talking opened his card but did not move him. He wants a real say.');
+  else S.why.stefan.push('Nobody spoke to him. He stays where he is, still angry.');
+  for(const k of ['petar','marta']){
+    if(S.round1talk[k])S.why[k].push(`You ${S.queue.some(q=>q.w===k&&q.a==='involve')?'involved':'had a one to one with'} ${k==='petar'?'him':'her'}, so the rumours did no damage.`);
+    else step(k,-1,`${S.queue.some(q=>q.w===k&&q.a==='instruct')?'Your instruction moved '+(k==='petar'?'him':'her')+' up, but nobody talked to '+(k==='petar'?'him':'her')+' before the rumours did.':'Nobody talked to '+(k==='petar'?'him':'her')+' before the rumours did.'} The leak costs one step.`)}
+  S.why.lea.push('The leak does not touch her: she is waiting to be asked.');
+  S.evl=['leak','stefan'];
+}
+function event2(){
+  startEv();const all=(why)=>Object.keys(PPL).forEach(k=>step(k,-1,why));
+  if(S.decision==='hold')S.ev.push('You held towards Stefan’s unit. The merger is decided by the government, so holding costs nothing.');
+  else{S.ev.push('You gave in to Stefan’s unit: you promised what is not yours to give. Political backing −1.');all('You gave in on the merger, which is not yours to give: staff stop trusting what you say is decided.');S.backing=Math.max(0,S.backing-1)}
+  if(S.toldEarly){S.backing=Math.min(5,S.backing+1);S.ev.push('You warned the state secretary early, so she takes your warning seriously. Political backing +1.')}
+  else if(S.told){S.ev.push('You told the state secretary the cost only when she called. She is not caught out, but your warning comes late: political backing stays where it is.')}
+  else{S.backing=Math.max(0,S.backing-2);S.ev.push('You never told the state secretary the cost: she is caught out by the delay. Political backing −2.')}
+  S.ev.push(`Political backing is now ${S.backing}.`);
+  const empty=ELS.map((e,i)=>i).filter(i=>S.els[i]==='staff'&&!(S.inv||[]).includes(i));
+  for(const i of empty)step('petar',-1,`You promised to shape “${ELS[i]}” with staff but never involved anyone in it. Petar calls it an empty promise.`);
+  if(!empty.length)S.ev.push('Every element you promised to shape with staff had someone involved: no empty promises.');
+  S.evl=[S.decision==='hold'?'hold':'give',S.toldEarly?'told':(S.told?'toldLate':'nottold'),...(empty.length?['token']:[])];
+  for(const k of Object.keys(PPL))if(!S.why[k].length)S.why[k].push('Nothing in this event moves '+(k==='marta'||k==='lea'?'her':'him')+'.');
+}
+function finalEv(){startEv();S.evl=['final'];for(const k of Object.keys(PPL)){if(S.pos[k]===2)step(k,-1,'Only instructed, never convinced: when attention moved elsewhere, '+(k==='marta'||k==='lea'?'she':'he')+' fell back.');else S.why[k].push(S.pos[k]>2?'Committed, not just compliant: '+(k==='marta'||k==='lea'?'she':'he')+' keeps going without being checked.':'Was not at Complying, so the final event does not change anything here.')}}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.el!==undefined){S.els[+b.dataset.el]=b.dataset.v;return draw()}
+  if(b.dataset.act){S.note='';S.pick=b.dataset.act;S.el='';if(S.pick==='tell'){S.queue.push({a:'tell'});S.pick=null}return draw()}
+  if(b.dataset.who&&S.pick){
+    if(S.pick==='involve'){const v=$('elSel')&&$('elSel').value;if(v===''||v===undefined){S.note='Choose an element marked open first.';return draw()}S.queue.push({a:'involve',w:b.dataset.who,el:+v})}
+    else S.queue.push({a:S.pick,w:b.dataset.who});
+    S.pick=null;S.note='';return draw()}
+  if(b.dataset.rm!==undefined){S.queue.splice(+b.dataset.rm,1);return draw()}
+  if(b.dataset.dec){S.decision=b.dataset.dec;return draw()}
+  if(b.id==='checkS'){if((S.checks||0)>=2)return;if(!S.sentence.trim()){$('sfb').innerHTML='<div class="msg warn">Write your invitation first.</div>';return}S.checks=(S.checks||0)+1;S.fb=checkSentence(S.sentence);return draw()}
+  if(b.id==='begin'){S.phase='setup';draw();window.scrollTo(0,0);return}
+  if(b.id==='go'){S.phase='r1';S.queue=[];S.applied=false;return draw()}
+  if(b.id==='apply'){const r=round(),bb=S.backing;apply();S.bBefore=bb;S.mid={...S.pos};S.bMid=S.backing;r===1?event1():event2();S.stage='event';S.phase=r===1?'r1e':'r2e';window.scrollTo(0,0);return draw()}
+  if(b.id==='reveal'){round()===1?event1():event2();S.stage='event';return draw()}
+  if(b.id==='next'){if(S.phase==='r1e'){S.help=false;S.phase='r2';S.queue=[];S.applied=false;S.res=[];S.moved=[]}else{finalEv();S.phase='final'}window.scrollTo(0,0);return draw()}
+  if(b.id==='final'){finalEv();S.phase='final';return draw()}
+  if(b.id==='resetBtn'){$('resetYes').hidden=false;return}
+  if(b.id==='resetYes'){S=fresh();$('resetYes').hidden=true;return draw()}
+});
+document.addEventListener('toggle',e=>{if(e.target.id==='actHelp'){S.help=e.target.open;save()}},true);
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='elSel'){S.el=t.value;t.classList.toggle('todo',!t.value);save()}if(t.dataset.hypv!==undefined){S.hypv=S.hypv||['','',''];S.hypv[+t.dataset.hypv]=t.value;t.classList.toggle('todo',!t.value);save()}if(t.id==='tF'||t.id==='tO'){S[t.id]=t.checked;t.parentNode.classList.toggle('todo',!t.checked);save()}});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='sentence'){S.sentence=t.value;save();const a=$('apply');if(a&&S.phase==='r1')a.disabled=!S.sentence.trim();const n=$('invNote');if(n)n.hidden=!!S.sentence.trim()}
+  if(t.dataset.hyp!==undefined){S.hyp=S.hyp||['','',''];S.hyp[+t.dataset.hyp]=t.value;save()}
+  if(t.dataset.log){S.log[t.dataset.log]=t.value;save()}
+  if(t.tagName==='TEXTAREA')t.classList.toggle('todo',!t.value.trim());
+});
+draw();
+}
+</script>
+</body>
+</html>
