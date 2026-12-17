@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Heidi Maurer">
+<meta name="copyright" content="© 2026 European University Institute and Heidi Maurer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fit for the Future: Leading with Courage and Openness</title>
 <meta name="claude:search" content="An interactive table board for a leadership simulation game played by teams on one laptop each. Teams sort reform elements into decided by the government, decided by us and shaped with staff, spend four attention tokens per round on four actions, and watch staff markers move along a commitment track from Opposed to Owning, with commitment as the goal. Sealed event effects appear only after the moves are applied, and the board keeps the score.">
@@ -190,6 +192,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8
 footer{max-width:1240px;margin:0 auto;padding:0 16px 32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 </style>
 <footer><span class="lab">Your game is saved in this browser, so you can reload the page and carry on. “Start a new game” clears it.</span>
+<span class="lab" style="flex-basis:100%;order:3;margin-top:8px">© 2026 European University Institute and Heidi Maurer. Concept and design by Heidi Maurer for the EU Public Administration Leadership Programme (EU PALP), Peer Lab 4 “Mobilising the people you lead”, Florence School of Transnational Governance, European University Institute.</span>
 <span><button id="resetBtn">Start a new game</button> <button id="resetYes" hidden class="primary">Yes, start again</button></span></footer>
 
 <script>
@@ -382,14 +385,13 @@ function side(){
      `<b>Honesty upward.</b> ${S.toldEarly?'You warned the state secretary early, so she backed you when the pressure came.':(S.told?'You told the state secretary the cost only when she called. She was not caught out, but you gained no support.':'You never told the state secretary the cost, and she was caught out.')}`,
      `<b>Holding the decision.</b> ${S.decision==='give'?'You gave in to Marta\u2019s unit, promising what was not yours to give, and everyone lost trust in what you said was decided.':'You held towards Marta\u2019s unit: the merger was not yours to give, and saying so clearly cost you nothing.'}`
     ].map(x=>`<p>${x}</p>`).join('');
-    h=`<div class="card" style="background:var(--tealbg);border:2px solid var(--teal);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px"><div><b style="color:var(--teal)">Send us your results</b><br><span style="font-size:15px">Your score, decisions, takeaway and comments go into an anonymous form. Just press Submit there.</span></div><button class="primary sendRes">Send my results</button></div>
-    <div class="card"><h2 style="font-size:24px">Two months later</h2>
+    h=`<div class="card"><h2 style="font-size:24px">Two months later</h2>
     <div class="event"><p><i>The minister\u2019s priorities have changed. Nobody checks any more whether the new workflow is used.</i></p></div>
     ${H(1,'Your result',1)}<div style="display:flex;align-items:baseline;gap:10px"><div class="big">${tot}</div><span class="lab">of 12 possible points</span></div>
     ${rows}<table class="score" style="margin-top:8px"><tr><td colspan="2">Political backing at the end: ${S.backing}</td><td>${bp}</td></tr><tr><td colspan="2">Invitation to the staff meeting${pen?': did not name both what was decided and what staff can shape':''}</td><td>${pen}</td></tr></table>
     ${H(2,'What you did, and what happened')}<div class="learn">${FB}<p style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b>What rests only on instruction does not last. Commitment keeps going when nobody checks.</b></p></div>
     ${H(3,'Your takeaway')}${[['Decision moment 1',S.log.dm1],['Decision moment 2',S.log.r1why]].filter(x=>(x[1]||'').trim()).map(x=>`<p><b>${x[0]} \u00b7 why you chose as you did:</b> \u201c${esc(x[1])}\u201d</p>`).join('')}<p style="margin:14px 0 4px"><b>What did you take away from this game?</b> <span class="lab">(optional)</span></p><textarea data-log="own" aria-label="What did you take away from this game?">${esc(S.log.own||'')}</textarea>
-    ${H(4,'Your comments')}<p style="margin:0 0 4px">Anything about the game itself: what worked, what was unclear, what you would change. <span class="lab">(optional)</span></p><textarea data-log="cmt" aria-label="Your comments on the game">${esc(S.log.cmt||'')}</textarea><button class="primary sendRes" style="margin-top:12px">Send my results</button>
+    ${H(4,'Your comments')}<p style="margin:0 0 4px">Anything about the game itself: what worked, what was unclear, what you would change. <span class="lab">(optional)</span></p><textarea data-log="cmt" aria-label="Your comments on the game">${esc(S.log.cmt||'')}</textarea><div style="margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--tealbg);border:2px solid var(--teal)"><b style="color:var(--teal)">Send us your results</b><p style="margin:4px 0 10px;font-size:15px">Your score, decisions, takeaway and comments go into an anonymous form. Just press Submit there.</p><button class="primary sendRes">Send my results</button></div>
     ${H(5,'Want to know more?')}<p class="lab" style="margin:0 0 8px">The game draws on these studies:</p><ul class="rules" style="font-size:15px">
     <li id="ref-ts"><b>Instruct or involve:</b> Tannenbaum, R. &amp; Schmidt, W. H. (1973). How to choose a leadership pattern. <i>Harvard Business Review</i> (first published 1958).</li>
     <li id="ref-tu"><b>Never asked, or sees no point:</b> Tummers, L. (2012). Policy alienation of public professionals: The construct and its measurement. <i>Public Administration Review</i>, 72(4), 516\u2013525.</li>
